@@ -1,0 +1,210 @@
+﻿<Window x:Class="CMCS.WPF.Windows.ClaimDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CMCS - Claim Details" 
+        Height="700" 
+        Width="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F9FAFB"
+        Loaded="Window_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" Padding="30,20" 
+                BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock x:Name="TitleText" 
+                           Text="Claim Details" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="#111827"/>
+                <TextBlock x:Name="StatusText" 
+                           Text="Status: Pending" 
+                           FontSize="14" 
+                           Foreground="#6B7280"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border Background="White" Margin="30" 
+                    CornerRadius="12" Padding="40">
+                <StackPanel>
+
+                    <!-- Lecturer Information -->
+                    <TextBlock Text="Lecturer Information" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               Foreground="#111827"
+                               Margin="0,0,0,15"/>
+
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="LecturerNameText" Text="-" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Email:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="LecturerEmailText" Text="-" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Department:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DepartmentText" Text="-" Margin="0,0,0,8"/>
+                    </Grid>
+
+                    <Border Height="1" Background="#E5E7EB" Margin="0,10,0,20"/>
+
+                    <!-- Claim Information -->
+                    <TextBlock Text="Claim Information" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               Foreground="#111827"
+                               Margin="0,0,0,15"/>
+
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Submission Date:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="SubmissionDateText" Text="-" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Hours Worked:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HoursWorkedText" Text="-" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Hourly Rate:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HourlyRateText" Text="-" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Total Amount:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TotalAmountText" Text="-" FontSize="18" FontWeight="Bold" Foreground="#10B981" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Notes:" FontWeight="SemiBold" Margin="0,0,0,8" VerticalAlignment="Top"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="NotesText" Text="-" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    </Grid>
+
+                    <Border Height="1" Background="#E5E7EB" Margin="0,10,0,20"/>
+
+                    <!-- Supporting Documents -->
+                    <TextBlock Text="Supporting Documents" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               Foreground="#111827"
+                               Margin="0,0,0,15"/>
+
+                    <ItemsControl x:Name="DocumentsList" Margin="0,0,0,20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F9FAFB" 
+                                        CornerRadius="6" 
+                                        Padding="15" 
+                                        Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding FileName}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding FileSize, StringFormat='{}{0:N0} bytes'}" 
+                                                       FontSize="11" 
+                                                       Foreground="#6B7280"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" 
+                                                   Text="{Binding FileType}" 
+                                                   FontSize="11"
+                                                   Foreground="#6B7280"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock x:Name="NoDocumentsText" 
+                               Text="No documents attached" 
+                               FontStyle="Italic"
+                               Foreground="#94A3B8"
+                               Visibility="Collapsed"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Approval/Rejection Information -->
+                    <Border x:Name="ReviewPanel" 
+                            Background="#F1F5F9" 
+                            CornerRadius="6" 
+                            Padding="15"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="ReviewInfoText" 
+                                       Text="Review Information" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock x:Name="RejectionReasonText" 
+                                       Text="Rejection Reason" 
+                                       TextWrapping="Wrap"
+                                       Foreground="#6B7280"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Rejection Reason Input (for reviewers) -->
+                    <StackPanel x:Name="RejectionPanel" Visibility="Collapsed" Margin="0,20,0,0">
+                        <TextBlock Text="Rejection Reason" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="RejectionReasonTextBox" 
+                                 Style="{StaticResource ModernTextBox}"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 Height="80"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="30,20" 
+                BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <StackPanel x:Name="ActionButtonsPanel" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Right"
+                            Visibility="Collapsed">
+                    <Button Content="Reject Claim" 
+                            
+                            Margin="0,0,10,0"
+                            Click="RejectButton_Click"/>
+
+                    <Button Content="Approve Claim" 
+                            
+                            Click="ApproveButton_Click"/>
+                </StackPanel>
+
+                <Button x:Name="CloseButton" 
+                        Content="Close" 
+                        Style="{StaticResource SecondaryButton}"
+                        HorizontalAlignment="Right"
+                        Click="CloseButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
